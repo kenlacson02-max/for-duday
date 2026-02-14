@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Duday 💖</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  overflow:hidden;
+  color:white;
+}
+
+.container {
+  background:white;
+  color:#ff4d6d;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+}
+
+button {
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#yesBtn { background:#ff4d6d; color:white; }
+#noBtn { background:gray; color:white; position:relative; }
+
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="passwordScreen">
+<h2>Enter the secret password 💌</h2>
+<input type="password" id="passwordInput" placeholder="Hint: what I call you 💖">
+<br><br>
+<button onclick="checkPassword()">Enter</button>
+<p id="error"></p>
+</div>
+
+<div class="container hidden" id="countdownScreen">
+<h2>Something special is loading… 💘</h2>
+<h1 id="countdown">3</h1>
+</div>
+
+<div class="container hidden" id="mainContent">
+<h2>Will you be my valentine? 💖</h2>
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO</button>
+<p id="message"></p>
+</div>
+
+<script>
+function checkPassword() {
+  const password = document.getElementById("passwordInput").value;
+  if(password.toLowerCase() === "duday") {
+    document.getElementById("passwordScreen").classList.add("hidden");
+    document.getElementById("countdownScreen").classList.remove("hidden");
+    startCountdown();
+  } else {
+    document.getElementById("error").innerText = "Wrong password 😢 try again";
+  }
+}
+
+function startCountdown() {
+  let count = 3;
+  const countdownEl = document.getElementById("countdown");
+
+  const interval = setInterval(() => {
+    count--;
+    countdownEl.innerText = count;
+    if(count === 0) {
+      clearInterval(interval);
+      document.getElementById("countdownScreen").classList.add("hidden");
+      document.getElementById("mainContent").classList.remove("hidden");
+    }
+  },1000);
+}
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+let yesSize = 18;
+let noClickCount = 0;
+
+const noMessages = [
+"are you sure?",
+"duday u sure",
+"dudaaaayyyyy",
+"just say yes duday",
+"dudaaaaaaay pleaseeee"
+];
+
+noBtn.addEventListener("click", function(){
+  message.innerText = noMessages[noClickCount] || "you can't escape love 😌";
+  yesSize += 10;
+  yesBtn.style.fontSize = yesSize+"px";
+  if(noClickCount > 1){
+    noBtn.style.position="absolute";
+    noBtn.style.top=Math.random()*70+"%";
+    noBtn.style.left=Math.random()*70+"%";
+  }
+  noClickCount++;
+});
+
+yesBtn.addEventListener("click", function(){
+  confetti({ particleCount:200, spread:100 });
+  setTimeout(()=>{
+    document.body.innerHTML = `
+    <div style="text-align:center;">
+      <h1>💖 i love u sm my hardworking princess 💖</h1>
+      <h2>Happy Valentine's Day Duday 💘</h2>
+      <h3>From Ken 💌</h3>
+    </div>`;
+  },800);
+});
+
+/* SECRET EASTER EGG */
+document.addEventListener("keydown", function(e){
+  if(e.key === "k"){
+    alert("I love you more than you know 💞 - Ken");
+  }
+});
+</script>
+
+</body>
+</html>
